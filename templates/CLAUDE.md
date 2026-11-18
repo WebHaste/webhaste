@@ -601,8 +601,8 @@ way to render a page outside the extension itself.
 
 - `dist/` (or whatever `deployDirectory` points at) — build output from
   "Render to Local Folder," overwritten on every render. WebHaste's
-  scaffolded `.gitignore` only covers `.webhaste/publish-state.json` and
-  `.webhaste/backups/` — it deliberately does **not** ignore the render
+  scaffolded `.gitignore` only covers `.webhaste/publish-state.json`,
+  `.webhaste/backups/` and `.contentporter/config.json` — it deliberately does **not** ignore the render
   folder, because whether that folder belongs in the repo depends on how the
   site ships: one that is the deploy source (`docs/` for GitHub Pages, or a
   folder a CI/CD job or git-integrated host serves) must be committed, while

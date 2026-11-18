@@ -1244,7 +1244,10 @@ images into flat `assets/` (identical bytes reused, otherwise `name-2.ext`),
 the page, `pages.json` (merged, keeping user-set keys), `nav.json` and the
 list (upsert by href ignoring `.html`, new first), then `POST pulled` — only
 after everything else succeeded. A failed item is reported and left unpulled.
-It never publishes. API-supplied paths/filenames are rejected if they could
+It never publishes. The scaffolded `.gitignore` (`templates/gitignore`) also
+ignores `.contentporter/config.json`, the token file of Content Porter's
+separate Node pull script (the extension itself never creates that folder);
+existing sites keep their old `.gitignore`, since it's copy-once. API-supplied paths/filenames are rejected if they could
 escape the project (`cpSafePath()`/`cpSafeName()`).
 
 `manifest.json` has `contentporter.com` and its Spaces image CDN in

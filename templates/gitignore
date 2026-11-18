@@ -6,3 +6,8 @@
 # Safety-net copies WebHaste writes into .webhaste/backups/ (conflict backups,
 # and the previous version of a skill when it's refreshed). Never part of the site.
 .webhaste/backups/
+
+# Content Porter pull token, if you use its Node pull script
+# (.contentporter/config.json). The WebHaste extension keeps the token
+# on your device instead, so this is only for the script. Never commit it.
+.contentporter/config.json
