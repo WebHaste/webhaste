@@ -1238,7 +1238,9 @@ The token lives in `chrome.storage.local` under
 `projectStorageKey(config, "cpToken")` — per device, never in the
 site folder (sites are often git repos). Saving calls `GET site` to verify.
 The "Pull from Content Porter" Site Admin button (`#cpPullBtn`) is shown only
-when a token is set; `updateCpPullButton()` badges it with the ready count
+when a token is set; `updateCpPullButton()` (called from `refreshFileList()`,
+which every project-open path runs — not from the end of each open path, where
+an earlier failure silently skipped it) badges it with the ready count
 once per opened project (never polled). `cpWriteItem()` writes one bundle:
 images into flat `assets/` (identical bytes reused, otherwise `name-2.ext`),
 the page, `pages.json` (merged, keeping user-set keys), `nav.json` and the

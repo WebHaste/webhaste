@@ -350,7 +350,6 @@ document.getElementById("recentProjects").addEventListener("change", async (e) =
   await refreshFileList();
   await recordRecentProject(dirHandle, await getSiteConfig());
   await populateRecentProjectsDropdown();
-  updateCpPullButton();
 });
 
 // ---- Folder picking + listing ----
@@ -365,7 +364,6 @@ document.getElementById("pickFolder").addEventListener("click", async () => {
     await refreshFileList();
     await recordRecentProject(dirHandle, await getSiteConfig());
     await populateRecentProjectsDropdown();
-    updateCpPullButton();
   } catch (err) {
     setStatus("Folder selection cancelled or failed: " + err.message);
   }
@@ -1457,7 +1455,6 @@ async function tryRestoreFolder() {
     await refreshFileList();
     await recordRecentProject(dirHandle, await getSiteConfig());
     await populateRecentProjectsDropdown();
-    updateCpPullButton();
   } else {
     // Chrome requires a user gesture to re-request; show a reconnect hint
     setStatus(`Folder "${handle.name}" needs to be reconnected — click "Open Project Folder".`);
@@ -1704,6 +1701,10 @@ async function refreshFileList({ keepCache = false } = {}) {
   const listEl = document.getElementById("fileList");
   listEl.innerHTML = "";
   await syncFileTabs();
+  // Shows/hides the Content Porter pull button. Here rather than at the end of
+  // each project-open path, since this runs on all of them and a failure or
+  // slow step earlier in an open path used to skip it silently.
+  updateCpPullButton();
   if (sidebarTab !== "pages") {
     await renderCodeFileList(listEl, sidebarTab);
     return;
@@ -6881,7 +6882,7 @@ async function updateCpPullButton() {
     badge.textContent = String(site.ready || 0);
     badge.classList.toggle("hidden", !site.ready);
   } catch (err) {
-    console.info("Content Porter ready-count check failed:", err.message);
+    console.warn("Content Porter pull button check failed:", err.message);
   }
 }
 

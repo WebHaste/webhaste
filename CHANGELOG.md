@@ -16,6 +16,9 @@ Version boundaries for 0.4.0 – 0.6.2 were reconstructed from commit dates.
 ### Changed
 - New projects' starter `.gitignore` also ignores `.contentporter/config.json`, the token file used by Content Porter's optional Node pull script, so a token isn't committed by accident. Existing sites keep their current `.gitignore`.
 
+### Fixed
+- The **Pull from Content Porter** item sometimes didn't appear in the Site Admin menu after opening a project, even with a token saved, until you re-saved Site Settings. It now shows reliably whenever a project opens.
+
 ## [0.7.1] - 2026-11-17
 
 ### Added
