@@ -13,6 +13,8 @@ Version boundaries for 0.4.0 – 0.6.2 were reconstructed from commit dates.
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-01
+
 ### Changed
 - New projects' starter `.gitignore` also ignores `.contentporter/config.json`, the token file used by Content Porter's optional Node pull script, so a token isn't committed by accident. Existing sites keep their current `.gitignore`.
 
