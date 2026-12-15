@@ -13,6 +13,9 @@ Version boundaries for 0.4.0 – 0.6.2 were reconstructed from commit dates.
 
 ## [Unreleased]
 
+### Changed
+- When posts are ready to pull from Content Porter, the count badge now also shows on the **Site Admin** button, so you can see it without opening the menu.
+
 ## [0.7.2] - 2026-12-01
 
 ### Changed
