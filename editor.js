@@ -159,7 +159,7 @@ let previewPage = null; // { name, text }
     if (e.target.tagName === "BUTTON") siteAdminMenu.classList.remove("open");
   });
   document.addEventListener("click", (e) => {
-    if (!siteAdminMenu.contains(e.target) && e.target !== siteAdminToggle) {
+    if (!siteAdminMenu.contains(e.target) && !siteAdminToggle.contains(e.target)) {
       siteAdminMenu.classList.remove("open");
     }
   });
@@ -6861,9 +6861,18 @@ async function cpApi(settings, method, path) {
 
 // Shows the Pull action only when a token is set, and (once per opened
 // project, never polled) badges it with the count of ready posts.
+// Same count on the menu item and on the collapsed Site Admin button, so it's
+// noticeable without opening the menu.
+function setCpBadge(count) {
+  for (const id of ["cpPullBadge", "cpToggleBadge"]) {
+    const el = document.getElementById(id);
+    el.textContent = String(count);
+    el.classList.toggle("hidden", !count);
+  }
+}
+
 async function updateCpPullButton() {
   const btn = document.getElementById("cpPullBtn");
-  const badge = document.getElementById("cpPullBadge");
   if (!dirHandle) {
     btn.style.display = "none";
     return;
@@ -6879,8 +6888,7 @@ async function updateCpPullButton() {
     if (cpBadgeCheckedFor === config.projectId) return;
     cpBadgeCheckedFor = config.projectId;
     const site = await cpApi(settings, "GET", "site");
-    badge.textContent = String(site.ready || 0);
-    badge.classList.toggle("hidden", !site.ready);
+    setCpBadge(site.ready || 0);
   } catch (err) {
     console.warn("Content Porter pull button check failed:", err.message);
   }
@@ -7047,7 +7055,7 @@ document.getElementById("cpPullBtn").addEventListener("click", async () => {
       renderCpPullResults([], "Nothing ready to pull.");
       document.getElementById("cpPullDialog").showModal();
       setStatus("Content Porter: nothing ready to pull.");
-      document.getElementById("cpPullBadge").classList.add("hidden");
+      setCpBadge(0);
       return;
     }
     const results = [];
@@ -7069,10 +7077,7 @@ document.getElementById("cpPullBtn").addEventListener("click", async () => {
     );
     document.getElementById("cpPullDialog").showModal();
     setStatus(`Content Porter: pulled ${done} of ${items.length}.`);
-    const badge = document.getElementById("cpPullBadge");
-    const remaining = items.length - done;
-    badge.textContent = String(remaining);
-    badge.classList.toggle("hidden", !remaining);
+    setCpBadge(items.length - done);
   } catch (err) {
     setStatus(`Content Porter: ${err.message}`);
   } finally {

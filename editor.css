@@ -1083,6 +1083,7 @@ dialog label.checkbox-label input[type="checkbox"] { width: auto; }
 #siteSettingsDialog h4 { margin: 16px 0 6px; font-size: 13px; color: #bbb; }
 .cp-badge { display: inline-block; margin-left: 8px; padding: 0 7px; border-radius: 10px; background: #2563eb; color: #fff; font-size: 11px; }
 .cp-badge.hidden { display: none; }
+.cp-badge--toggle { margin-left: 6px; }
 .cp-post-title { font-weight: 600; }
 .cp-file { font-family: monospace; font-size: 12px; color: #bbb; }
 .cp-error { color: #f87171; }
